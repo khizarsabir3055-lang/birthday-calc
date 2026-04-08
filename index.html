@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    </head>
+<style>
+     body {
+            background-color: rgb(0, 0, 0);
+            text-align: center;
+            padding: 220px;
+        }
+
+        input[type="date"]:focus {
+            border-color: #00ff99;
+            box-shadow: 0 0 0 3px rgba(21, 224, 143, 0.897);
+        }
+
+        button {
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00ff99, #00cc7a);
+            color: #ffffff;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 255, 153, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        #result {
+            /* margin: auto; */
+            padding: 10px;
+            border: 1px solid #222;
+            font-size: 20px;
+            color: #eaeaea;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <label for="userBirthDate">
+        <input type="date" id="userBirthDate" placeholder="Enter Your Birthday">
+    </label>
+    <br>
+    <br>
+    <button onclick="checkBirthday()">Submit</button>
+    <div id="result"></div>
+    <script>
+        function checkBirthday() {
+            let userBirthDate = document.getElementById("userBirthDate").value
+            let result = document.getElementById("result");
+            let today = new Date();
+            let birthDate = new Date(userBirthDate);
+
+
+            let thisYearBirthday = new Date(
+                today.getFullYear(),
+                birthDate.getMonth(),
+                birthDate.getDate()
+            );
+
+            let oneDay = 1000 * 60 * 60 * 24;
+
+            let message = "";
+
+            if (today >= thisYearBirthday) {
+
+                let diffTime = today - thisYearBirthday;
+                let daysPassed = Math.floor(diffTime / oneDay);
+
+                message =
+                    "+1\n" +
+                    "Your birthday has passed.\n" +
+                    "It was " + daysPassed + " day(s) ago.";
+
+            } else {
+
+                let diffTime = thisYearBirthday - today;
+                let daysLeft = Math.ceil(diffTime / oneDay);
+
+                message =
+                    "-1\n" +
+                    "Your birthday has not come yet.\n" +
+                    daysLeft + " day(s) remaining.";
+            }
+
+            alert(message);
+
+            result.innerText = message;
+
+        }
+    </script>
+
+
+
+
+</body>
+</html>
